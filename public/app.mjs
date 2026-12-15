@@ -251,9 +251,9 @@ cartItems.addEventListener('click', event => {
     closeCart(() => {
       const menuHeading = $('#menu-heading');
       menuHeading.setAttribute('tabindex', '-1');
+      if (location.hash !== '#menu') history.pushState(null, '', '#menu');
+      $('#menu').scrollIntoView();
       menuHeading.focus({ preventScroll: true });
-      if (location.hash === '#menu') $('#menu').scrollIntoView();
-      else location.hash = 'menu';
     });
     return;
   }
